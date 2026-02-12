@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindBloom | Aesthetic Mental Health Support</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">MindBloom</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#resources">Resources</a>
+            <button class="btn-outline" onclick="openModal('login')">Login</button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Nourish Your Mind, Bloom Your Life</h1>
+        <p>A tranquil space to connect, heal, and grow.</p>
+        
+        <div class="selection-container">
+            <div class="card fade-in-up">
+                <h3>Seek Your Calm</h3>
+                <p>For individuals seeking guidance, mindfulness, and professional support.</p>
+                <button class="btn-primary" onclick="openModal('student-signup')">Find Support</button>
+            </div>
+
+            <div class="card fade-in-up delay-2">
+                <h3>Offer Your Wisdom</h3>
+                <p>For accredited professionals ready to share their expertise and compassion.</p>
+                <button class="btn-secondary" onclick="openModal('doctor-signup')">Join as Professional</button>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="about-section">
+        <h2>Our Mission</h2>
+        <p>MindBloom is dedicated to fostering mental wellness by connecting individuals with qualified professionals in a serene, supportive online environment. We believe in accessible, empathetic care for everyone.</p>
+    </section>
+
+    <section id="resources" class="resources-section">
+        <h2>Helpful Resources</h2>
+        <div class="resource-grid">
+            <div class="resource-item fade-in-up delay-3">
+                <h3>Mindfulness Guides</h3>
+                <p>Explore techniques for stress reduction and mental clarity.</p>
+            </div>
+            <div class="resource-item fade-in-up delay-4">
+                <h3>Coping Strategies</h3>
+                <p>Practical advice for managing anxiety and daily challenges.</p>
+            </div>
+            <div class="resource-item fade-in-up delay-5">
+                <h3>Crisis Hotlines</h3>
+                <p>Immediate support contacts for urgent situations.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 MindBloom. All rights reserved.</p>
+    </footer>
+
+    <div id="modalOverlay" class="overlay">
+        <div class="modal slide-down">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modalContent">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("MindBloom Script Loaded Successfully");
+
+            const overlay = document.getElementById('modalOverlay');
+            const content = document.getElementById('modalContent');
+
+            window.openModal = function(type) {
+                if (!overlay || !content) {
+                    console.error("Modal elements not found!");
+                    return;
+                }
+
+                overlay.style.display = 'flex';
+                overlay.querySelector('.modal').classList.remove('slide-up'); // Reset animation
+                overlay.querySelector('.modal').classList.add('slide-down');
+
+                if (type === 'student-signup') {
+                    content.innerHTML = `
+                        <div class="form-header">
+                            <h2>Begin Your Journey</h2>
+                            <p>Register as a student to connect with therapists.</p>
+                        </div>
+                        <form onsubmit="handleSubmit(event)">
+                            <input type="text" placeholder="Full Name" required>
+                            <input type="email" placeholder="Email Address" required>
+                            <input type="password" placeholder="Create Password" required>
+                            <input type="password" placeholder="Confirm Password" required>
+                            <button type="submit" class="btn-primary">Sign Up</button>
+                        </form>`;
+                } else if (type === 'doctor-signup') {
+                    content.innerHTML = `
+                        <div class="form-header">
+                            <h2>Join Our Professional Team</h2>
+                            <p>Verify your credentials to offer care.</p>
+                        </div>
+                        <form onsubmit="handleSubmit(event)">
+                            <input type="text" placeholder="Full Name" required>
+                            <input type="email" placeholder="Professional Email ID" required>
+                            <input type="password" placeholder="Create Password" required>
+                            <input type="password" placeholder="Confirm Password" required>
+                            <select required>
+                                <option value="">Select Specialization</option>
+                                <option value="psychiatrist">Psychiatrist</option>
+                                <option value="psychologist">Clinical Psychologist</option>
+                                <option value="counselor">Licensed Counselor</option>
+                                <option value="therapist">Certified Therapist</option>
+                            </select>
+                            <input type="text" placeholder="Medical/License Number" required>
+                            <label class="file-label">
+                                <input type="file" required>
+                                <span>Upload Certification (PDF/JPG)</span>
+                            </label>
+                            <button type="submit" class="btn-secondary">Submit for Review</button>
+                        </form>`;
+                } else if (type === 'login') {
+                    content.innerHTML = `
+                        <h2>Welcome Back</h2>
+                        <form onsubmit="handleSubmit(event)">
+                            <input type="email" placeholder="Email Address" required>
+                            <input type="password" placeholder="Password" required>
+                            <button type="submit" class="btn-primary">Login</button>
+                            <a href="#" class="forgot-password">Forgot Password?</a>
+                        </form>`;
+                }
+            };
+
+            window.closeModal = function() {
+                const modal = overlay.querySelector('.modal');
+                modal.classList.remove('slide-down');
+                modal.classList.add('slide-up');
+                modal.addEventListener('animationend', () => {
+                    overlay.style.display = 'none';
+                    modal.classList.remove('slide-up');
+                }, { once: true });
+            };
+
+            window.handleSubmit = function(event) {
+                event.preventDefault();
+                alert("Thank you! This is a demo. In a real application, your data would be processed securely.");
+                closeModal();
+            };
+
+            // Close modal when clicking outside the content box
+            window.onclick = function(event) {
+                if (event.target === overlay) {
+                    closeModal();
+                }
+            };
+
+            // Intersection Observer for fade-in animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
